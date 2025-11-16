@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Dashboard - Student Insurance Portal</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="background">
+        <div class="gradient-bg"></div>
+        <div class="particles-container" id="particles-js"></div>
+    </div>
+
+    <header>
+        <div class="logo">AIHUB STATION</div>
+        <nav class="glass-panel">
+            <ul>
+                <li><a href="agent-dashboard.html" class="nav-link">Dashboard</a></li>
+                <li><a href="#" class="nav-link" id="agentName">Agent</a></li>
+                <li><a href="#" class="nav-link" onclick="logout()">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="dashboard-container">
+        <div class="dashboard-header glass-panel">
+            <h1>Agent Dashboard</h1>
+            <p>Manage student insurance policies for 9th to 12th standard students</p>
+        </div>
+
+        <div class="dashboard-content">
+            <!-- Add Student Section -->
+            <div class="dashboard-card glass-panel">
+                <h2 class="card-title">Add New Student</h2>
+                <form id="addStudentForm" class="dashboard-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="studentName">Student Name *</label>
+                            <input type="text" id="studentName" name="studentName" placeholder="Full Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="studentEmail">Email Address *</label>
+                            <input type="email" id="studentEmail" name="studentEmail" placeholder="student@example.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="studentMobile">Mobile Number *</label>
+                            <input type="tel" id="studentMobile" name="studentMobile" placeholder="10-digit mobile" pattern="[0-9]{10}" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="studentStandard">Current Standard *</label>
+                            <select id="studentStandard" name="studentStandard" required>
+                                <option value="">Select Standard</option>
+                                <option value="9">9th Standard</option>
+                                <option value="10">10th Standard</option>
+                                <option value="11">11th Standard</option>
+                                <option value="12">12th Standard</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="parentName">Parent/Guardian Name *</label>
+                            <input type="text" id="parentName" name="parentName" placeholder="Parent Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="parentMobile">Parent Mobile *</label>
+                            <input type="tel" id="parentMobile" name="parentMobile" placeholder="10-digit mobile" pattern="[0-9]{10}" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studyGoal">Future Study Goals *</label>
+                        <textarea id="studyGoal" name="studyGoal" placeholder="Engineering, Medical, Commerce, Arts, etc." rows="3" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Address *</label>
+                        <textarea id="address" name="address" placeholder="Complete address" rows="2" required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <span>Add Student</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Generate Policy Section -->
+            <div class="dashboard-card glass-panel">
+                <h2 class="card-title">Generate Insurance Policy</h2>
+                <form id="generatePolicyForm" class="dashboard-form">
+                    <div class="form-group">
+                        <label for="selectStudent">Select Student *</label>
+                        <select id="selectStudent" name="selectStudent" required>
+                            <option value="">Choose a student</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="policyType">Policy Type *</label>
+                            <select id="policyType" name="policyType" required>
+                                <option value="">Select Policy Type</option>
+                                <option value="basic">Basic Education Fund - ₹50,000</option>
+                                <option value="standard">Standard Education Fund - ₹1,00,000</option>
+                                <option value="premium">Premium Education Fund - ₹2,00,000</option>
+                                <option value="elite">Elite Education Fund - ₹5,00,000</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="policyDuration">Policy Duration *</label>
+                            <select id="policyDuration" name="policyDuration" required>
+                                <option value="">Select Duration</option>
+                                <option value="1">1 Year</option>
+                                <option value="2">2 Years</option>
+                                <option value="3">3 Years</option>
+                                <option value="4">4 Years</option>
+                                <option value="5">5 Years</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="premiumAmount">Monthly Premium (₹) *</label>
+                            <input type="number" id="premiumAmount" name="premiumAmount" placeholder="Auto-calculated" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="coverageAmount">Total Coverage (₹) *</label>
+                            <input type="number" id="coverageAmount" name="coverageAmount" placeholder="Auto-calculated" readonly>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="benefits">Policy Benefits</label>
+                        <textarea id="benefits" name="benefits" rows="4" readonly>• Education fund protection
+• Tuition fee coverage
+• Exam fee support
+• Study material allowance
+• Scholarship opportunities
+• Career counseling support</textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <span>Generate Policy & Send Notification</span>
+                    </button>
+                </form>
+
+                <div id="policyPreview" class="policy-preview" style="display: none;">
+                    <h3>Policy Generated Successfully!</h3>
+                    <div id="policyDetails"></div>
+                    <button onclick="downloadPolicy()" class="download-btn">Download PDF</button>
+                </div>
+            </div>
+
+            <!-- Students List -->
+            <div class="dashboard-card glass-panel">
+                <h2 class="card-title">Registered Students</h2>
+                <div id="studentsList" class="students-list">
+                    <p class="no-data">No students registered yet</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="notification" class="notification"></div>
+    </main>
+
+    <footer class="glass-panel">
+        <p>&copy; 2025 AIHUB STATION. All rights reserved.</p>
+    </footer>
+
+    <script src="js/particles.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/policy-generator.js"></script>
+    <script src="js/agent.js"></script>
+</body>
+</html>

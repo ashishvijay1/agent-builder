@@ -1,0 +1,627 @@
+/* Dashboard Styles */
+
+/* Login Page */
+.login-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 8rem 2rem 2rem;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 500px;
+    padding: 3rem;
+    text-align: center;
+}
+
+.login-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(to right, var(--neon-blue), var(--electric-purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.login-subtitle {
+    font-size: 1.1rem;
+    color: var(--soft-white);
+    opacity: 0.8;
+    margin-bottom: 2rem;
+}
+
+.role-selector {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.role-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1.5rem 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: var(--soft-white);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.role-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--neon-blue);
+    transform: translateY(-2px);
+}
+
+.role-btn.active {
+    background: linear-gradient(135deg, rgba(0, 194, 255, 0.2), rgba(157, 0, 255, 0.2));
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 20px rgba(0, 194, 255, 0.3);
+}
+
+.role-icon {
+    font-size: 2rem;
+}
+
+.login-form {
+    text-align: left;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--soft-white);
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    color: var(--soft-white);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    font-family: 'Inter', sans-serif;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--neon-blue);
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 15px rgba(0, 194, 255, 0.2);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(45deg, var(--neon-blue), var(--electric-purple));
+    color: var(--soft-white);
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px rgba(0, 194, 255, 0.5);
+}
+
+.demo-credentials {
+    margin-top: 2rem;
+    padding: 1rem;
+    background: rgba(0, 194, 255, 0.1);
+    border-radius: 8px;
+    font-size: 0.85rem;
+    text-align: left;
+}
+
+.demo-credentials p {
+    margin: 0.3rem 0;
+    color: var(--soft-white);
+}
+
+.demo-credentials strong {
+    color: var(--neon-blue);
+}
+
+/* Messages */
+.error-message,
+.success-message {
+    display: none;
+    padding: 1rem;
+    margin-top: 1rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+.error-message {
+    background: rgba(239, 68, 68, 0.2);
+    border: 1px solid rgba(239, 68, 68, 0.5);
+    color: #fca5a5;
+}
+
+.success-message {
+    background: rgba(16, 185, 129, 0.2);
+    border: 1px solid rgba(16, 185, 129, 0.5);
+    color: #6ee7b7;
+}
+
+/* Dashboard Container */
+.dashboard-container {
+    padding: 8rem 5% 2rem;
+    min-height: 100vh;
+}
+
+.dashboard-header {
+    text-align: center;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.dashboard-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(to right, var(--neon-blue), var(--electric-purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.dashboard-header p {
+    font-size: 1.1rem;
+    color: var(--soft-white);
+    opacity: 0.8;
+}
+
+.dashboard-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.dashboard-card {
+    padding: 2rem;
+}
+
+.card-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: var(--neon-blue);
+}
+
+/* Dashboard Form */
+.dashboard-form {
+    max-width: 100%;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 0;
+}
+
+/* Students List */
+.students-list {
+    margin-top: 1rem;
+}
+
+.students-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.student-card {
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.student-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    border-color: var(--neon-blue);
+}
+
+.student-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.student-header h3 {
+    font-size: 1.3rem;
+    color: var(--soft-white);
+    margin: 0;
+}
+
+.badge {
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.badge-success {
+    background: rgba(16, 185, 129, 0.2);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.5);
+}
+
+.badge-warning {
+    background: rgba(245, 158, 11, 0.2);
+    color: #fcd34d;
+    border: 1px solid rgba(245, 158, 11, 0.5);
+}
+
+.student-info p {
+    margin: 0.5rem 0;
+    color: var(--soft-white);
+    font-size: 0.95rem;
+}
+
+.student-info strong {
+    color: var(--neon-blue);
+}
+
+.no-data {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 1.1rem;
+    padding: 2rem;
+}
+
+/* Policy Preview */
+.policy-preview {
+    margin-top: 2rem;
+    padding: 2rem;
+    background: rgba(0, 194, 255, 0.1);
+    border: 1px solid var(--neon-blue);
+    border-radius: 12px;
+}
+
+.policy-preview h3 {
+    color: var(--neon-blue);
+    margin-bottom: 1rem;
+}
+
+.policy-info p {
+    margin: 0.5rem 0;
+    color: var(--soft-white);
+}
+
+.policy-info strong {
+    color: var(--neon-blue);
+}
+
+.download-btn {
+    margin-top: 1rem;
+    padding: 0.8rem 2rem;
+    background: linear-gradient(45deg, var(--neon-blue), var(--electric-purple));
+    color: var(--soft-white);
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.download-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(0, 194, 255, 0.5);
+}
+
+/* User Dashboard */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.info-item {
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.info-item label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--neon-blue);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.info-item p {
+    color: var(--soft-white);
+    font-size: 1rem;
+    margin: 0;
+}
+
+/* Policy Overview */
+.policy-overview {
+    margin-top: 1rem;
+}
+
+.policy-header-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid rgba(0, 194, 255, 0.3);
+}
+
+.policy-number h3 {
+    font-size: 1.8rem;
+    color: var(--neon-blue);
+    margin: 0.5rem 0 0 0;
+}
+
+.policy-number label {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+}
+
+.policy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.policy-item {
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.policy-item label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--neon-blue);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.policy-item p {
+    color: var(--soft-white);
+    font-size: 1.1rem;
+    margin: 0;
+    font-weight: 500;
+}
+
+.policy-item p.highlight {
+    color: var(--cyber-green);
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+/* Benefits Grid */
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.benefit-item {
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.benefit-item:hover {
+    transform: translateY(-5px);
+    border-color: var(--neon-blue);
+    box-shadow: 0 10px 25px rgba(0, 194, 255, 0.2);
+}
+
+.benefit-icon {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.benefit-item h3 {
+    font-size: 1.1rem;
+    color: var(--neon-blue);
+    margin-bottom: 0.5rem;
+}
+
+.benefit-item p {
+    color: var(--soft-white);
+    opacity: 0.8;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* Payment Schedule */
+.payment-table {
+    margin-top: 1rem;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.payment-header,
+.payment-row {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1fr 1fr;
+    gap: 1rem;
+    padding: 1rem;
+    align-items: center;
+}
+
+.payment-header {
+    background: rgba(0, 194, 255, 0.2);
+    font-weight: 600;
+    color: var(--neon-blue);
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.payment-row {
+    background: rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--soft-white);
+}
+
+.payment-row:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.payment-row:last-child {
+    border-bottom: none;
+}
+
+/* Download Section */
+.download-section {
+    text-align: center;
+    padding: 2rem;
+}
+
+.download-section p {
+    color: var(--soft-white);
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+}
+
+/* Notification */
+.notification {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 500;
+    z-index: 1000;
+    transform: translateX(400px);
+    transition: transform 0.3s ease;
+    max-width: 350px;
+}
+
+.notification.show {
+    transform: translateX(0);
+}
+
+.notification-success {
+    background: rgba(16, 185, 129, 0.9);
+    color: white;
+    border: 1px solid rgba(16, 185, 129, 1);
+}
+
+.notification-error {
+    background: rgba(239, 68, 68, 0.9);
+    color: white;
+    border: 1px solid rgba(239, 68, 68, 1);
+}
+
+.notification-info {
+    background: rgba(0, 194, 255, 0.9);
+    color: white;
+    border: 1px solid rgba(0, 194, 255, 1);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .dashboard-container {
+        padding: 7rem 3% 2rem;
+    }
+
+    .dashboard-header h1 {
+        font-size: 2rem;
+    }
+
+    .card-title {
+        font-size: 1.5rem;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .students-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .role-selector {
+        flex-direction: column;
+    }
+
+    .payment-header,
+    .payment-row {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+
+    .payment-header div,
+    .payment-row div {
+        padding: 0.3rem 0;
+    }
+
+    .notification {
+        right: 10px;
+        left: 10px;
+        max-width: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-box {
+        padding: 2rem 1.5rem;
+    }
+
+    .dashboard-card {
+        padding: 1.5rem;
+    }
+
+    .info-grid,
+    .policy-grid,
+    .benefits-grid {
+        grid-template-columns: 1fr;
+    }
+}

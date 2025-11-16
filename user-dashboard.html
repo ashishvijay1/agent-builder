@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Insurance Portfolio</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <div class="background">
+        <div class="gradient-bg"></div>
+        <div class="particles-container" id="particles-js"></div>
+    </div>
+
+    <header>
+        <div class="logo">AIHUB STATION</div>
+        <nav class="glass-panel">
+            <ul>
+                <li><a href="user-dashboard.html" class="nav-link">My Portfolio</a></li>
+                <li><a href="#" class="nav-link" id="userName">Student</a></li>
+                <li><a href="#" class="nav-link" onclick="logout()">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="dashboard-container">
+        <div class="dashboard-header glass-panel">
+            <h1>My Insurance Portfolio</h1>
+            <p>View and manage your education insurance policy</p>
+        </div>
+
+        <div class="dashboard-content">
+            <!-- Personal Information -->
+            <div class="dashboard-card glass-panel">
+                <h2 class="card-title">Personal Information</h2>
+                <div id="personalInfo" class="info-grid">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Policy Details -->
+            <div class="dashboard-card glass-panel" id="policyCard">
+                <h2 class="card-title">Active Policy Details</h2>
+                <div id="policyDetails">
+                    <p class="no-data">No active policy found. Please contact your agent.</p>
+                </div>
+            </div>
+
+            <!-- Policy Benefits -->
+            <div class="dashboard-card glass-panel" id="benefitsCard" style="display: none;">
+                <h2 class="card-title">Policy Benefits</h2>
+                <div class="benefits-grid">
+                    <div class="benefit-item">
+                        <span class="benefit-icon">📚</span>
+                        <h3>Education Fund Protection</h3>
+                        <p>Complete coverage for your educational expenses</p>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">💰</span>
+                        <h3>Tuition Fee Coverage</h3>
+                        <p>Support for college and university fees</p>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">📝</span>
+                        <h3>Exam Fee Support</h3>
+                        <p>Coverage for competitive exam fees</p>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">📖</span>
+                        <h3>Study Material Allowance</h3>
+                        <p>Financial support for books and materials</p>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">🎓</span>
+                        <h3>Scholarship Opportunities</h3>
+                        <p>Access to exclusive scholarship programs</p>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">🎯</span>
+                        <h3>Career Counseling</h3>
+                        <p>Free career guidance and counseling sessions</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Schedule -->
+            <div class="dashboard-card glass-panel" id="paymentCard" style="display: none;">
+                <h2 class="card-title">Payment Schedule</h2>
+                <div id="paymentSchedule">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Download Section -->
+            <div class="dashboard-card glass-panel" id="downloadCard" style="display: none;">
+                <h2 class="card-title">Policy Documents</h2>
+                <div class="download-section">
+                    <p>Download your complete policy document in PDF format</p>
+                    <button onclick="downloadMyPolicy()" class="download-btn">
+                        <span>Download Policy PDF</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="glass-panel">
+        <p>&copy; 2025 AIHUB STATION. All rights reserved.</p>
+    </footer>
+
+    <script src="js/particles.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/policy-generator.js"></script>
+    <script src="js/user.js"></script>
+</body>
+</html>
